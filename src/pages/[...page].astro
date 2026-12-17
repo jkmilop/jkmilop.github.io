@@ -1,0 +1,366 @@
+---
+import { paths, content, base, links } from "../data";
+import "@fontsource-variable/source-sans-3/index.css";
+import "@fontsource-variable/source-serif-4/index.css";
+import "@fontsource/ibm-plex-mono/latin-400.css";
+import "../style.css";
+export function getStaticPaths() {
+  return paths.flatMap((routes, lang) =>
+    routes.map((page, id) => ({
+      params: { page: page || undefined },
+      props: { id, lang },
+    })),
+  );
+}
+const { id, lang } = Astro.props;
+const { t, url, roles, intro, skills, jobs, cases } = content(lang);
+const c = cases[id - 3];
+const name = "Juan Camilo Peña";
+const heading =
+  c?.title ||
+  roles[id - 1] ||
+  t(
+    "Desarrollo y soporte técnico",
+    "Software engineering and technical support",
+  );
+const summary =
+  c?.context ||
+  intro[id - 1] ||
+  t(
+    "Desarrollo software e investigo incidentes en sistemas de banca, salud y logística.",
+    "I build software and investigate incidents in banking, healthcare and logistics systems.",
+  );
+const nav = [
+  t("Experiencia", "Experience"),
+  t("Casos", "Cases"),
+  "CV",
+  t("Contacto", "Contact"),
+];
+const anchors = ["experience", "cases", "cv", "contact"];
+const language = t("es", "en");
+const focus = id === 1 || id === 2;
+const subset =
+  id === 1 ? [0, 1, 3, 4, 5] : id === 2 ? [2, 6] : jobs.map((_, i) => i);
+---
+
+<!doctype html>
+<html lang={language}>
+  <head>
+    <meta charset="UTF-8" /><meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <title>{id ? heading + " · " + name : name + " · " + heading}</title>
+    <meta name="description" content={summary} />
+    <link rel="icon" href="/icon.svg" />
+    <link rel="canonical" href={base + url(id)} />
+    {
+      ["es", "en"].map((l, i) => (
+        <link rel="alternate" hreflang={l} href={base + url(id, i)} />
+      ))
+    }
+    <meta property="og:title" content={name + " · " + heading} /><meta
+      property="og:description"
+      content={summary}
+    />
+    <meta property="og:type" content="website" /><meta
+      property="og:url"
+      content={base + url(id)}
+    /><meta property="og:image" content={base + "/social.png"} />
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name,
+        url: base + url(0),
+        sameAs: links,
+        jobTitle: roles.join(" / "),
+      })}
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main"
+      >{t("Saltar al contenido", "Skip to content")}</a
+    >
+    <header>
+      <a class="brand" href={url(0)}
+        ><img src="/icon.svg" width="35" height="35" alt="" />{name}</a
+      >
+      <nav>
+        {nav.map((n, i) => <a href={url(0) + "#" + anchors[i]}>{n}</a>)}
+      </nav>
+      <div class="lang">
+        {
+          ["ES", "EN"].map((l, i) => (
+            <a
+              aria-current={lang === i ? "page" : undefined}
+              lang={l.toLowerCase()}
+              href={url(id, i)}
+            >
+              {l}
+            </a>
+          ))
+        }
+      </div>
+    </header>
+    <main id="main">
+      {
+        !id ? (
+          <>
+            <section class="hero">
+              <div>
+                <div class="label location">
+                  <svg
+                    width="16"
+                    height="18"
+                    viewBox="0 0 16 18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    aria-hidden="true"
+                  >
+                    <>
+                      <path d="M8 17Q-4 1 8 1Q20 1 8 17Z" />
+                      <circle cx="8" cy="7" r="2" />
+                    </>
+                  </svg>
+                  Cali, Colombia
+                </div>
+                <h1>
+                  {t("Desarrollo de", "Software")}
+                  <br />
+                  {t("software y", "engineering &")}
+                  <br />
+                  <em>{t("soporte técnico", "technical support")}</em>
+                </h1>
+                <p>{summary}</p>
+                <div class="actions">
+                  <>
+                    <a class="btn" href="#cv">
+                      {t("Ver currículums", "View résumés")} <span>↓</span>
+                    </a>
+                    <a href={links[0]}>LinkedIn ↗</a>
+                    <a href={links[1]}>GitHub ↗</a>
+                  </>
+                </div>
+              </div>
+              <figure>
+                <>
+                  <picture>
+                    <>
+                      <source
+                        media="(max-width: 800px)"
+                        srcset="/montana.webp"
+                      />
+                      <img
+                        src="/andes.webp"
+                        srcset="/montana.webp 600w, /andes.webp 1500w"
+                        sizes="(max-width: 800px) 90vw, 560px"
+                        width="1500"
+                        height="1000"
+                        fetchpriority="high"
+                        alt={t(
+                          "Ilustración de las montañas de los Andes",
+                          "Illustration of the Andes",
+                        )}
+                      />
+                    </>
+                  </picture>
+                  <figcaption>
+                    03°27′ N &nbsp; 76°32′ W{" "}
+                    <span>{t("Cordillera Occidental", "Western Andes")}</span>
+                  </figcaption>
+                </>
+              </figure>
+            </section>
+            <div class="special">
+              {roles.map((role, i) => (
+                <a href={url(i + 1)}>
+                  <svg
+                    width="34"
+                    height="34"
+                    viewBox="0 0 32 32"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d={
+                        i
+                          ? "M4 19v-4a12 12 0 0 1 24 0v7q0 6-9 6h-3M4 14h5v9H6q-2 0-2-2ZM28 14h-5v9h5"
+                          : "M10 9l-8 7 8 7M22 9l8 7-8 7M19 4l-6 24"
+                      }
+                    />
+                  </svg>
+                  <h2>
+                    {role} <span>↗</span>
+                  </h2>
+                  <p>{intro[i]}</p>
+                </a>
+              ))}
+            </div>
+          </>
+        ) : (
+          <section class="detail">
+            <a href={url(0) + (c ? "#cases" : "")}>
+              ← {c ? nav[1] : t("Inicio", "Home")}
+            </a>
+            <div class="label">
+              {c ? jobs[c.job][0] + " / " + roles[(id - 3) % 2] : name}
+            </div>
+            <>
+              <h1>{heading}</h1>
+              <p>{summary}</p>
+            </>
+            {focus && (
+              <>
+                <p class="tools">{skills[id - 1]}</p>
+                <a
+                  class="btn"
+                  download
+                  href={"/cv/" + language + "-" + id + ".pdf"}
+                >
+                  {t("Descargar CV", "Download résumé")} ↓
+                </a>
+              </>
+            )}
+            {c && (
+              <>
+                <figure class="flow">
+                  <svg
+                    viewBox="0 0 330 214"
+                    role="img"
+                    aria-label={c.flow.join(" → ")}
+                  >
+                    {c.flow.map((s, i) => (
+                      <g transform={"translate(0 " + i * 80 + ")"}>
+                        <rect
+                          x="5"
+                          y="3"
+                          width="320"
+                          height="48"
+                          rx="5"
+                          fill={i === 2 ? "#125645" : "#e6efe8"}
+                        />
+                        <text
+                          x="165"
+                          y="33"
+                          text-anchor="middle"
+                          fill={i === 2 ? "white" : "#125645"}
+                        >
+                          {s}
+                        </text>
+                        {i < 2 && (
+                          <path
+                            d="M165 52v26l-6-6m6 6 6-6"
+                            stroke="#125645"
+                            fill="none"
+                          />
+                        )}
+                      </g>
+                    ))}
+                  </svg>
+                  <figcaption>
+                    {t("Flujo conceptual", "Conceptual workflow")}
+                  </figcaption>
+                </figure>
+                <h2>{t("Mi contribución", "My contribution")}</h2>
+                <p>{c.action}</p>
+                <h2>{t("Resultado", "Outcome")}</h2>
+                <p>{c.result}</p>
+                <p class="tools">{jobs[c.job][4]}</p>
+                <a href={url(1 + ((id - 3) % 2))}>{roles[(id - 3) % 2]} →</a>
+              </>
+            )}
+          </section>
+        )
+      }
+      {
+        !c && (
+          <section id="experience">
+            <h2>{t("Experiencia profesional", "Professional experience")}</h2>
+            {subset.map((i) => (
+              <article>
+                <small>{jobs[i][2]}</small>
+                <div>
+                  <h3>{jobs[i][0]}</h3>
+                  <strong>{jobs[i][1]}</strong>
+                  <p>{jobs[i][3]}</p>
+                  {jobs[i][4] && <div class="tools">{jobs[i][4]}</div>}
+                  {cases.map(
+                    (item, k) =>
+                      item.job === i && (
+                        <a class="related" href={url(k + 3)}>
+                          {item.title} →
+                        </a>
+                      ),
+                  )}
+                </div>
+              </article>
+            ))}
+          </section>
+        )
+      }
+      <section id="cases">
+        <h2>{t("Casos de ingeniería", "Engineering cases")}</h2>
+        {
+          cases.map(
+            (item, k) =>
+              id !== k + 3 &&
+              (!focus || k % 2 === id - 1) && (
+                <a class="row" href={url(k + 3)}>
+                  <small>0{k + 1}</small>
+                  {item.title}
+                  <span>↗</span>
+                </a>
+              ),
+          )
+        }
+      </section>
+      {
+        !id && (
+          <>
+            <section>
+              <h2>{t("Tecnologías", "Technologies")}</h2>
+              {roles.map((role, i) => (
+                <article>
+                  <strong>{role}</strong>
+                  <div>{skills[i]}</div>
+                </article>
+              ))}
+            </section>
+            <section id="cv">
+              <h2>{t("Currículums", "Résumés")}</h2>
+              {roles.map((role, i) => (
+                <article>
+                  <strong>{role}</strong>
+                  <div class="downloads">
+                    {["Español", "English"].map((l, k) => (
+                      <a
+                        download
+                        href={"/cv/" + ["es", "en"][k] + "-" + (i + 1) + ".pdf"}
+                      >
+                        {l} · PDF ↓
+                      </a>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </section>
+          </>
+        )
+      }
+    </main>
+    <footer id="contact">
+      <h2>{nav[3]}</h2><div class="actions">
+        <a href={links[0]}>LinkedIn ↗</a><a href={links[1]}>GitHub ↗</a><a
+          href="#main">{t("Volver arriba", "Back to top")} ↑</a>
+      </div><small>© 2026 {name} · Cali, Colombia</small>
+    </footer>
+  </body>
+</html>
