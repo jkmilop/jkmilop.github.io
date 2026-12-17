@@ -130,9 +130,7 @@ const subset =
                   Cali, Colombia
                 </div>
                 <h1>
-                  {t("Desarrollo de", "Software")}
-                  <br />
-                  {t("software y", "engineering &")}
+                  {t("Desarrollo de software y", "Software engineering &")}
                   <br />
                   <em>{t("soporte técnico", "technical support")}</em>
                 </h1>
@@ -147,33 +145,6 @@ const subset =
                   </>
                 </div>
               </div>
-              <figure>
-                <>
-                  <picture>
-                    <>
-                      <source
-                        media="(max-width: 800px)"
-                        srcset="/montana.webp"
-                      />
-                      <img
-                        src="/andes.webp"
-                        srcset="/montana.webp 600w, /andes.webp 1500w"
-                        sizes="(max-width: 800px) 90vw, 560px"
-                        width="1500"
-                        height="1000"
-                        fetchpriority="high"
-                        alt={t(
-                          "Ilustración de las montañas de los Andes",
-                          "Illustration of the Andes",
-                        )}
-                      />
-                    </>
-                  </picture>
-                  <figcaption>
-                    03°27′ N &nbsp; 76°32′ W
-                  </figcaption>
-                </>
-              </figure>
             </section>
             <div class="special">
               {roles.map((role, i) => (

@@ -124,11 +124,19 @@ p {
   color: #44534c;
 }
 .hero {
-  display: grid;
-  grid-template-columns: 50% 48%;
-  gap: 2%;
-  align-items: center;
+  text-align: center;
   padding: 74px 0 78px;
+}
+.hero .location, .hero .actions {
+  justify-content: center;
+}
+.hero h1 {
+  text-wrap: balance;
+}
+.hero > div > p {
+  margin-inline: auto;
+  max-width: 580px;
+  text-wrap: balance;
 }
 .hero p,
 .detail > p {
@@ -303,9 +311,7 @@ footer small {
   nav {
     gap: 16px;
   }
-  .hero {
-    grid-template-columns: 54% 44%;
-  }
+
   .actions {
     gap: 16px;
     font-size: 16px;
@@ -342,10 +348,7 @@ footer small {
     display: block;
     padding: 48px 0 36px;
   }
-  .hero figure {
-    max-width: 520px;
-    margin: 24px auto 0;
-  }
+
   .hero p {
     max-width: 560px;
   }
