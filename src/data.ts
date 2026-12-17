@@ -60,8 +60,8 @@ export function content(lang: number) {
       t("Ingeniero full stack", "Full-stack engineer"),
       t("Abr 2025 — Abr 2026", "Apr 2025 — Apr 2026"),
       t(
-        "Integré facturas XML con registros de salud en JSON. Automaticé la generación de pruebas unitarias con modelos de lenguaje y alcancé más del 80 % de cobertura en módulos críticos.",
-        "I integrated XML invoices with JSON healthcare records. I automated unit test generation with language models and reached over 80% coverage in critical modules.",
+        "Integré facturas electrónicas en XML con registros de salud en JSON. Usé modelos de lenguaje para generar pruebas unitarias.",
+        "I integrated XML invoices with JSON healthcare records and used language models to generate unit tests.",
       ),
       "Node.js · React · Python · MongoDB Atlas · AWS",
     ],
@@ -70,8 +70,8 @@ export function content(lang: number) {
       t("Ingeniero de soporte y desarrollo", "Software & support engineer"),
       t("May 2024 — Abr 2025", "May 2024 — Apr 2025"),
       t(
-        "Di soporte de tercer nivel a una plataforma logística con más de 30.000 usuarios activos. Investigué fallas de nómina y reportes. La base de conocimiento que construí redujo el tiempo medio de resolución cerca de un 25 %.",
-        "I provided Tier 3 support for a logistics platform with over 30,000 active users. I investigated payroll and reporting failures. The knowledge base I built reduced mean time to resolution by about 25%.",
+        "Di soporte de tercer nivel a una plataforma logística nacional. Investigué fallas de nómina y reportes operativos y documenté las soluciones en una base de conocimiento interna.",
+        "I provided Tier 3 support for a nationwide logistics platform. I investigated payroll and reporting failures and documented solutions in an internal knowledge base.",
       ),
       "SQL Server · Oracle · Java · GeneXus",
     ],
@@ -103,8 +103,8 @@ export function content(lang: number) {
       ),
       t("Oct 2021 — Jul 2022", "Oct 2021 — Jul 2022"),
       t(
-        "Diseñé modelos relacionales en Oracle para más de 50.000 referencias de inventario y participé en el rediseño del ERP.",
-        "I designed Oracle relational models for over 50,000 inventory items and contributed to the ERP redesign.",
+        "Diseñé modelos relacionales en Oracle para gestionar el inventario y participé en el rediseño de los procesos de compras y ventas del ERP.",
+        "I designed relational data models in Oracle for inventory management and helped redesign purchasing and sales workflows in the ERP.",
       ),
     ],
     [
@@ -141,8 +141,8 @@ export function content(lang: number) {
         "I designed the pipeline integrating XML invoices with JSON records. I also automated cleaning and normalization of large regulatory datasets with Python and Node.js.",
       ),
       result: t(
-        "La automatización redujo el trabajo manual de preparación. En otra parte de mi trabajo en la plataforma, utilicé modelos de lenguaje para generar pruebas unitarias. La cobertura superó el 80 % en módulos críticos.",
-        "Automation reduced manual preparation. In a separate testing effort on the platform, I used language models to generate unit tests. Coverage exceeded 80% in critical modules.",
+        "El flujo permitió preparar los datos regulatorios e integrar la información de facturación y atención en salud para generar el CUV.",
+        "The pipeline prepared regulatory data and brought together billing and healthcare records for CUV generation.",
       ),
     },
     {
@@ -157,8 +157,8 @@ export function content(lang: number) {
         t("Resolución o escalamiento", "Fix or escalation"),
       ],
       context: t(
-        "En EBO, la plataforma logística nacional atendía a más de 30.000 usuarios activos. En soporte de tercer nivel investigué incidentes que afectaban la nómina y los reportes operativos.",
-        "At EBO, the nationwide logistics platform served more than 30,000 active users. In Tier 3 support, I investigated incidents affecting payroll and operational reports.",
+        "Como parte del soporte de tercer nivel en EBO, investigué incidentes de nómina y reportes operativos en una plataforma logística nacional.",
+        "At EBO, I investigated payroll and reporting incidents as part of Tier 3 support for a nationwide logistics platform.",
       ),
       action: t(
         "Contrasté registros de aplicación y base de datos para rastrear fallas. Reproduje los problemas y analicé su causa en SQL Server y Oracle. Cuando el cambio correspondía a desarrollo, entregué los hallazgos y la causa probable al equipo.",
@@ -202,16 +202,16 @@ export function content(lang: number) {
         t("Consulta del equipo", "Team lookup"),
       ],
       context: t(
-        "Resolver una falla de producción también genera conocimiento que puede servir en el siguiente incidente. En EBO trabajé en cómo conservar ese conocimiento dentro del equipo de soporte.",
-        "Resolving a production failure creates knowledge that can help with the next incident. At EBO, I worked on retaining that knowledge within the support team.",
+        "En EBO quería que el equipo de soporte pudiera aprovechar lo aprendido al resolver incidentes de producción recurrentes.",
+        "At EBO, I wanted the support team to reuse what we learned from recurring production incidents.",
       ),
       action: t(
-        "Construí una base de conocimiento interna para documentar incidentes y sus soluciones. Así, el equipo podía consultar investigaciones anteriores al abordar un problema similar.",
-        "I built an internal knowledge base to document incidents and their solutions. The team could consult earlier investigations when handling similar problems.",
+        "Construí una base de conocimiento interna en EBO para documentar los diagnósticos y las soluciones de los incidentes.",
+        "I built an internal knowledge base at EBO to document incident diagnoses and solutions.",
       ),
       result: t(
-        "El tiempo medio de resolución de incidentes (MTTR) se redujo aproximadamente un 25 %. ",
-        "Mean time to resolution (MTTR) fell by approximately 25%. ",
+        "Ante una falla similar, el equipo podía consultar qué se había investigado y qué solución había funcionado.",
+        "When a similar issue came up, the team could look up what had been investigated and which fix had worked.",
       ),
     },
   ];
