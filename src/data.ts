@@ -49,7 +49,7 @@ export function content(lang: number) {
     [
       "Freelance",
       t("Desarrollador independiente", "Independent developer"),
-      t("Ago 2026 — Actualidad", "Aug 2026 — Present"),
+      t("Mar 2026 — Actualidad", "Mar 2026 — Present"),
       t(
         "Desarrollo de software con PostgreSQL.",
         "Software development with PostgreSQL.",
@@ -216,4 +216,16 @@ export function content(lang: number) {
     },
   ];
   return { t, url, roles, intro, skills, jobs, cases };
+}
+
+const sites: Record<string, string[][]> = {
+  "Okorum Technologies": [["Okorum", "https://www.okorum.com/"], ["RIPS Link", "https://ripslink.app/"]],
+  "EBO Solutions": [["EBO Solutions", "https://ebosolutions.vercel.app/"], ["Eficacia", "https://eficacia.com.co/"]],
+  "Arkan Group": [["Arkan Group", "https://www.arkangroupco.com/"], ["Banco Unión", "https://www.bancounion.com/"]],
+  "Solícito Software": [["El Príncipe", "https://test-el-principe.web.app/"]],
+  "Osorio Network Colombia": [["Osorio Repuestos", "https://osoriorepuestos.com/"]],
+  "Teleperformance": [["Teleperformance", "https://www.tp.com/"], ["DoorDash", "https://www.doordash.com/"]],
+};
+export function jobSites(company: string) {
+  return sites[company] ?? [];
 }

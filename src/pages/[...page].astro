@@ -1,4 +1,5 @@
 ---
+import JobSites from "../JobSites.astro";
 import { paths, content, base, links } from "../data";
 import "@fontsource-variable/source-sans-3/index.css";
 import "@fontsource-variable/source-serif-4/index.css";
@@ -274,6 +275,7 @@ const subset =
                 <h2>{t("Resultado", "Outcome")}</h2>
                 <p>{c.result}</p>
                 <p class="tools">{jobs[c.job][4]}</p>
+                <JobSites company={jobs[c.job][0]} />
                 <a href={url(1 + ((id - 3) % 2))}>{roles[(id - 3) % 2]} →</a>
               </>
             )}
@@ -292,6 +294,7 @@ const subset =
                   <strong>{jobs[i][1]}</strong>
                   <p>{jobs[i][3]}</p>
                   {jobs[i][4] && <div class="tools">{jobs[i][4]}</div>}
+                  <JobSites company={jobs[i][0]} />
                   {cases.map(
                     (item, k) =>
                       item.job === i && (
