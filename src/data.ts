@@ -51,8 +51,8 @@ export function content(lang: number) {
       t("Desarrollador independiente", "Independent developer"),
       t("Mar 2026 — Actualidad", "Mar 2026 — Present"),
       t(
-        "Desarrollo de software con PostgreSQL.",
-        "Software development with PostgreSQL.",
+        "Desarrollo y mantengo aplicaciones web para empresas. Creo portales para gestionar créditos, pagos y recaudos, integro sistemas mediante APIs y automatizo procesos internos. También amplío funcionalidades y resuelvo fallas en aplicaciones existentes.",
+        "I build and maintain web applications for businesses. I develop portals for managing loans, payments and collections, integrate systems through APIs and automate internal workflows. I also extend existing applications and troubleshoot production issues.",
       ),
     ],
     [
