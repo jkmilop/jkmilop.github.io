@@ -99,6 +99,7 @@ for (const type of process.env.QUICK
         if (!id) {
           await page.keyboard.press("Tab");
           await page.keyboard.press("Enter");
+          await page.waitForURL("**/#main", { timeout: 5000 });
           assert(page.url().endsWith("#main"));
           for (const a of await page.locator("a[download]").all()) {
             const [d] = await Promise.all([
