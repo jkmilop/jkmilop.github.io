@@ -46,11 +46,9 @@ header,
 nav,
 .lang,
 .actions,
-.location,
 .downloads,
 figcaption,
-.row,
-.special h2 {
+.row {
   display: flex;
   align-items: center;
 }
@@ -125,9 +123,10 @@ p {
 }
 .hero {
   text-align: center;
-  padding: 74px 0 78px;
+  padding: 80px 0;
+  border-bottom: 1px solid var(--line);
 }
-.hero .location, .hero .actions {
+.hero .actions {
   justify-content: center;
 }
 .hero h1 {
@@ -135,7 +134,7 @@ p {
 }
 .hero > div > p {
   margin-inline: auto;
-  max-width: 580px;
+  max-width: 670px;
   text-wrap: balance;
 }
 .hero p,
@@ -155,9 +154,6 @@ figcaption {
   text-transform: uppercase;
   letter-spacing: 0.09em;
   font-size: 13px;
-}
-.location {
-  gap: 8px;
 }
 figure img {
   width: 100%;
@@ -192,46 +188,10 @@ figcaption {
   background: #0a3c2e;
   text-decoration: none;
 }
-.special {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  padding: 40px 0;
-  border-block: 1px solid var(--line);
-}
-.special a {
-  display: grid;
-  grid-template-columns: 36px 1fr;
-  gap: 12px 18px;
-  padding-right: 9%;
-  font-weight: 400;
-  align-content: start;
-}
-.special a + a {
-  border-left: 1px solid var(--line);
-  padding: 0 0 0 9%;
-}
-.special h2 {
-  justify-content: space-between;
-  font-size: clamp(24px, 2.25vw, 32px);
-  color: #202b26;
-  margin: 0;
-}
-.special p {
-  grid-column: 2;
-}
-.special span,
 .row span {
   font: 24px sans-serif;
   color: var(--green);
   margin-left: auto;
-}
-.special a:hover {
-  text-decoration: none;
-}
-.special a:hover h2 {
-  color: var(--green);
-  text-decoration: underline;
-  text-underline-offset: 6px;
 }
 section:not(.hero),
 footer {
@@ -316,12 +276,6 @@ footer small {
     gap: 16px;
     font-size: 16px;
   }
-  .special a {
-    display: block;
-  }
-  .special h2 {
-    margin: 10px 0;
-  }
   figcaption {
     font-size: 9px;
   }
@@ -355,21 +309,6 @@ footer small {
   h1 {
     font-size: clamp(37px, 8.75vw, 61px);
   }
-  .special {
-    display: block;
-    padding: 0;
-  }
-  .special a,
-  .special a + a {
-    border: 0;
-    padding: 26px 0;
-  }
-  .special a + a {
-    border-top: 1px solid var(--line);
-  }
-  .special h2 {
-    font-size: 27px;
-  }
   article {
     display: block;
   }
@@ -387,10 +326,6 @@ footer small {
   .brand {
     font-size: 19px;
     gap: 7px;
-  }
-  .brand img {
-    width: 29px;
-    height: 29px;
   }
   .lang a {
     padding: 5px;
@@ -419,9 +354,6 @@ footer small {
   }
   .downloads {
     gap: 14px;
-  }
-  .special h2 {
-    font-size: 24px;
   }
   .hero h1 {
     font-size: 10vw;

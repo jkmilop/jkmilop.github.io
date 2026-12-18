@@ -16,20 +16,20 @@ export function getStaticPaths() {
 const { id, lang } = Astro.props;
 const { t, url, roles, intro, skills, jobs, cases } = content(lang);
 const c = cases[id - 3];
-const name = "Juan Camilo Peña";
+const name = "Juan Peña";
 const heading =
   c?.title ||
   roles[id - 1] ||
   t(
-    "Desarrollo y soporte técnico",
-    "Software engineering and technical support",
+    "Desarrollo de software",
+    "Software engineering",
   );
 const summary =
   c?.context ||
   intro[id - 1] ||
   t(
-    "Desarrollo software e investigo incidentes en sistemas de banca, salud y logística.",
-    "I build software and investigate incidents in banking, healthcare and logistics systems.",
+    "Desarrollo aplicaciones web y servicios backend para banca, salud y logística. Trabajo tanto en productos nuevos como en sistemas en producción.",
+    "I build web applications and backend services for banking, healthcare and logistics. I work on both new products and systems already in production.",
   );
 const nav = [
   t("Experiencia", "Experience"),
@@ -53,7 +53,7 @@ const subset =
     />
     <title>{id ? heading + " · " + name : name + " · " + heading}</title>
     <meta name="description" content={summary} />
-    <link rel="icon" href="/icon.svg" />
+    <link rel="icon" href="/jp.svg" />
     <link rel="canonical" href={base + url(id)} />
     {
       ["es", "en"].map((l, i) => (
@@ -67,7 +67,7 @@ const subset =
     <meta property="og:type" content="website" /><meta
       property="og:url"
       content={base + url(id)}
-    /><meta property="og:image" content={base + "/social.png"} />
+    /><meta property="og:image" content={base + "/juan-pena.png"} />
     <script
       type="application/ld+json"
       is:inline
@@ -77,7 +77,7 @@ const subset =
         name,
         url: base + url(0),
         sameAs: links,
-        jobTitle: roles.join(" / "),
+        jobTitle: t("Desarrollador de software", "Software developer"),
       })}
     />
   </head>
@@ -86,9 +86,7 @@ const subset =
       >{t("Saltar al contenido", "Skip to content")}</a
     >
     <header>
-      <a class="brand" href={url(0)}
-        ><img src="/icon.svg" width="35" height="35" alt="" />{name}</a
-      >
+      <a class="brand" href={url(0)}>{name}</a>
       <nav>
         {nav.map((n, i) => <a href={url(0) + "#" + anchors[i]}>{n}</a>)}
       </nav>
@@ -112,28 +110,8 @@ const subset =
           <>
             <section class="hero">
               <div>
-                <div class="label location">
-                  <svg
-                    width="16"
-                    height="18"
-                    viewBox="0 0 16 18"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    aria-hidden="true"
-                  >
-                    <>
-                      <path d="M8 17Q-4 1 8 1Q20 1 8 17Z" />
-                      <circle cx="8" cy="7" r="2" />
-                    </>
-                  </svg>
-                  Cali, Colombia
-                </div>
-                <h1>
-                  {t("Desarrollo de software y", "Software engineering &")}
-                  <br />
-                  <em>{t("soporte técnico", "technical support")}</em>
-                </h1>
+                <div class="label">{t("Desarrollador independiente", "Freelance developer")}</div>
+                <h1>{t("Desarrollo de", "Software")} <em>{t("software", "engineering")}</em></h1>
                 <p>{summary}</p>
                 <div class="actions">
                   <>
@@ -146,35 +124,6 @@ const subset =
                 </div>
               </div>
             </section>
-            <div class="special">
-              {roles.map((role, i) => (
-                <a href={url(i + 1)}>
-                  <svg
-                    width="34"
-                    height="34"
-                    viewBox="0 0 32 32"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d={
-                        i
-                          ? "M4 19v-4a12 12 0 0 1 24 0v7q0 6-9 6h-3M4 14h5v9H6q-2 0-2-2ZM28 14h-5v9h5"
-                          : "M10 9l-8 7 8 7M22 9l8 7-8 7M19 4l-6 24"
-                      }
-                    />
-                  </svg>
-                  <h2>
-                    {role} <span>↗</span>
-                  </h2>
-                  <p>{intro[i]}</p>
-                </a>
-              ))}
-            </div>
           </>
         ) : (
           <section class="detail">
@@ -302,7 +251,7 @@ const subset =
               <h2>{t("Tecnologías", "Technologies")}</h2>
               {roles.map((role, i) => (
                 <article>
-                  <strong>{role}</strong>
+                  <a href={url(i + 1)}>{role} ↗</a>
                   <div>{skills[i]}</div>
                 </article>
               ))}

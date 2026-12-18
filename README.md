@@ -1,4 +1,4 @@
-# Juan Camilo Peña
+# Juan Peña
 
 [Español](https://jkmilop.github.io/) · [English](https://jkmilop.github.io/en/)
 
@@ -12,7 +12,7 @@ Con Node.js 24 y npm, ejecutar `npm ci` y `npm run dev`. Para actualizar cargos,
 
 Instalar Chromium con `npx playwright install chromium`. Regenerar los cuatro PDF mediante `node scripts/cv.mjs`. Revisar cada hoja y sus metadatos. Excluir archivos de candidatura, datos privados, referencias personales y material interno. Los canales públicos son LinkedIn y GitHub.
 
-La ilustración de los Andes y la imagen social se generan con `node scripts/art.mjs`. Las fuentes se sirven localmente. Las licencias de Source Sans 3, Source Serif 4 e IBM Plex Mono se incluyen en public.
+La imagen social se genera con `node scripts/art.mjs`. Las fuentes se sirven localmente. Las licencias de Source Sans 3, Source Serif 4 e IBM Plex Mono se incluyen en public.
 
 ## Pruebas y publicación
 
