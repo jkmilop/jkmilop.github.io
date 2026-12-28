@@ -1,0 +1,56 @@
+---
+interface Props { lang: number }
+const { lang } = Astro.props;
+const technologies = [
+  ["Java", "java.png"],
+  ["JavaScript", "js.png"],
+  ["Node.js", "node.svg"],
+  ["Python", "python.svg"],
+  ["AWS", "aws.png"],
+  ["Spring Boot", "spring.svg"],
+  ["TypeScript", "ts.svg"],
+  ["React", "react.png"],
+  ["Angular", "angular.png"],
+  ["PostgreSQL", "postgres.png"],
+];
+---
+<ul class="technologies" aria-label={lang ? "Selected technologies" : "Tecnologías destacadas"}>
+  {technologies.map(([name, file]) => (
+    <li>
+      <img src={"/tech/" + file} alt="" width="40" height="40" loading="lazy" />
+      <span>{name}</span>
+    </li>
+  ))}
+</ul>
+<style>
+  .technologies {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 30px 8px;
+    list-style: none;
+    margin: 40px 0 48px;
+    padding: 0;
+  }
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    font-size: 16px;
+    font-weight: 550;
+  }
+  img { object-fit: contain; }
+  img[src$="/java.png"] { width: 86px; height: 48px; margin-block: -4px; }
+  img[src$="/aws.png"] { width: 80px; height: 50px; margin-block: -5px; }
+  @media (max-width: 600px) {
+    .technologies {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 10px;
+      margin: 26px 0 32px;
+    }
+    li { flex-direction: row; gap: 7px; font-size: 15px; }
+    img { width: 28px; height: 28px; }
+    img[src$="/java.png"] { width: 64px; height: 36px; margin: -4px -18px; }
+    img[src$="/aws.png"] { width: 50px; height: 32px; margin: -2px -11px; }
+  }
+</style>

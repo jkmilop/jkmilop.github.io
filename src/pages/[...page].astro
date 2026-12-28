@@ -1,5 +1,7 @@
 ---
+import TechLogos from "../TechLogos.astro";
 import JobSites from "../JobSites.astro";
+import Icon from "../Icon.astro";
 import { paths, content, base, links } from "../data";
 import "@fontsource-variable/source-sans-3/index.css";
 import "@fontsource-variable/source-serif-4/index.css";
@@ -28,9 +30,17 @@ const summary =
   c?.context ||
   intro[id - 1] ||
   t(
-    "Desarrollo aplicaciones web y servicios backend para banca, salud y logística. Trabajo tanto en productos nuevos como en sistemas en producción.",
-    "I build web applications and backend services for banking, healthcare and logistics. I work on both new products and systems already in production.",
+    "Desarrollo aplicaciones web, integro sistemas y automatizo procesos. Tengo experiencia en banca, salud y logística.",
+    "I build web applications, integrate systems and automate processes. I’ve worked in banking, healthcare and logistics.",
   );
+const offers = [
+  [t("Portales de gestión", "Management portals"), t("Créditos, pagos y recaudos.", "Loans, payments and collections.")],
+  [t("Integración de sistemas", "System integration"), t("Conexión de aplicaciones mediante APIs.", "Connecting applications through APIs.")],
+  [t("Automatización", "Automation"), t("Procesos internos que hoy se hacen a mano.", "Internal workflows that are still done by hand.")],
+  [t("Mantenimiento y evolución", "Maintenance & upgrades"), t("Nuevas funciones y corrección de fallas en sistemas en uso.", "New features and fixes for systems already in use.")],
+];
+const moreTools = t("Otras herramientas", "Other tools") + " · MongoDB · GitLab CI/CD";
+const talk = t("Hablemos de tu proyecto", "Let’s talk about your project");
 const nav = [
   t("Experiencia", "Experience"),
   t("Casos", "Cases"),
@@ -109,20 +119,37 @@ const subset =
         !id ? (
           <>
             <section class="hero">
-              <div>
+              <div class="hero-text">
                 <div class="label">{t("Desarrollador independiente", "Freelance developer")}</div>
                 <h1>{t("Desarrollo de", "Software")} <em>{t("software", "engineering")}</em></h1>
                 <p>{summary}</p>
                 <div class="actions">
-                  <>
-                    <a class="btn" href="#cv">
-                      {t("Ver currículums", "View résumés")} <span>↓</span>
-                    </a>
-                    <a href={links[0]}>LinkedIn ↗</a>
-                    <a href={links[1]}>GitHub ↗</a>
-                  </>
+                  <a class="btn" href={links[0]}>
+                    <Icon name="linkedin" />{talk}
+                  </a>
+                  <a class="btn ghost" download href={"/cv/" + language + "-1.pdf"}>
+                    <Icon name="download" />{t("Descargar CV", "Download résumé")}
+                  </a>
+                  <a class="plain" href={links[1]}>
+                    <Icon name="github" />GitHub
+                  </a>
                 </div>
               </div>
+              <div class="portrait">
+                <span class="plate" aria-hidden="true"></span>
+                <img
+                  class="photo"
+                  src="/retrato.webp"
+                  alt={t("Retrato de Juan Peña", "Portrait of Juan Peña")}
+                  width="800"
+                  height="800"
+                  decoding="async"
+                  fetchpriority="high"
+                />
+              </div>
+              <ul class="offers">
+                {offers.map(([h, d]) => <li><strong>{h}</strong><span>{d}</span></li>)}
+              </ul>
             </section>
           </>
         ) : (
@@ -139,56 +166,22 @@ const subset =
             </>
             {focus && (
               <>
-                <p class="tools">{skills[id - 1]}</p>
+                {id === 1 && <TechLogos lang={lang} />}
+                <p class="tools">{id === 1 ? moreTools : skills[id - 1]}</p>
                 <a
                   class="btn"
                   download
                   href={"/cv/" + language + "-" + id + ".pdf"}
                 >
-                  {t("Descargar CV", "Download résumé")} ↓
+                  <Icon name="download" />{t("Descargar CV", "Download résumé")}
                 </a>
               </>
             )}
             {c && (
               <>
-                <figure class="flow">
-                  <svg
-                    viewBox="0 0 330 214"
-                    role="img"
-                    aria-label={c.flow.join(" → ")}
-                  >
-                    {c.flow.map((s, i) => (
-                      <g transform={"translate(0 " + i * 80 + ")"}>
-                        <rect
-                          x="5"
-                          y="3"
-                          width="320"
-                          height="48"
-                          rx="5"
-                          fill={i === 2 ? "#125645" : "#e6efe8"}
-                        />
-                        <text
-                          x="165"
-                          y="33"
-                          text-anchor="middle"
-                          fill={i === 2 ? "white" : "#125645"}
-                        >
-                          {s}
-                        </text>
-                        {i < 2 && (
-                          <path
-                            d="M165 52v26l-6-6m6 6 6-6"
-                            stroke="#125645"
-                            fill="none"
-                          />
-                        )}
-                      </g>
-                    ))}
-                  </svg>
-                  <figcaption>
-                    {t("Flujo conceptual", "Conceptual workflow")}
-                  </figcaption>
-                </figure>
+                <ol class="flow" aria-label={t("Flujo conceptual", "Conceptual workflow")}>
+                  {c.flow.map((step) => <li>{step}</li>)}
+                </ol>
                 <h2>{t("Mi contribución", "My contribution")}</h2>
                 <p>{c.action}</p>
                 <h2>{t("Resultado", "Outcome")}</h2>
@@ -203,10 +196,10 @@ const subset =
       }
       {
         !c && (
-          <section id="experience">
+          <section id="experience" class="exp">
             <h2>{t("Experiencia profesional", "Professional experience")}</h2>
             {subset.map((i) => (
-              <article>
+              <article class={"job" + (i >= 4 ? " past" : "")}>
                 <small>{jobs[i][2]}</small>
                 <div>
                   <h3>{jobs[i][0]}</h3>
@@ -228,7 +221,7 @@ const subset =
           </section>
         )
       }
-      <section id="cases">
+      <section id="cases" class="band">
         <h2>{t("Casos de ingeniería", "Engineering cases")}</h2>
         {
           cases.map(
@@ -237,8 +230,8 @@ const subset =
               (!focus || k % 2 === id - 1) && (
                 <a class="row" href={url(k + 3)}>
                   <small>0{k + 1}</small>
-                  {item.title}
-                  <span>↗</span>
+                  <span class="rt"><span class="rh">{item.title}</span><span class="rd">{item.teaser}</span></span>
+                  <span class="arrow" aria-hidden="true">→</span>
                 </a>
               ),
           )
@@ -247,42 +240,41 @@ const subset =
       {
         !id && (
           <>
-            <section>
-              <h2>{t("Tecnologías", "Technologies")}</h2>
-              {roles.map((role, i) => (
-                <article>
-                  <a href={url(i + 1)}>{role} ↗</a>
-                  <div>{skills[i]}</div>
-                </article>
-              ))}
-            </section>
             <section id="cv">
-              <h2>{t("Currículums", "Résumés")}</h2>
-              {roles.map((role, i) => (
-                <article>
-                  <strong>{role}</strong>
-                  <div class="downloads">
-                    {["Español", "English"].map((l, k) => (
-                      <a
-                        download
-                        href={"/cv/" + ["es", "en"][k] + "-" + (i + 1) + ".pdf"}
-                      >
-                        {l} · PDF ↓
-                      </a>
-                    ))}
+              <h2>{t("Tecnologías y currículums", "Technologies and résumés")}</h2>
+              <TechLogos lang={lang} />
+              <div class="cvs">
+                {roles.map((role, i) => (
+                  <div class="cv-card">
+                    <a href={url(i + 1)}><strong>{role}</strong> →</a>
+                    <p class="tools">{i === 0 ? moreTools : skills[i]}</p>
+                    <div class="downloads">
+                      {["Español", "English"].map((l, k) => (
+                        <a
+                          download
+                          href={"/cv/" + ["es", "en"][k] + "-" + (i + 1) + ".pdf"}
+                        >
+                          <Icon name="download" />{l} · PDF
+                        </a>
+                      ))}
+                    </div>
                   </div>
-                </article>
-              ))}
+                ))}
+              </div>
             </section>
           </>
         )
       }
     </main>
     <footer id="contact">
-      <h2>{nav[3]}</h2><div class="actions">
-        <a href={links[0]}>LinkedIn ↗</a><a href={links[1]}>GitHub ↗</a><a
-          href="#main">{t("Volver arriba", "Back to top")} ↑</a>
-      </div><small>© 2026 {name} · Cali, Colombia</small>
+      <h2>{talk}</h2>
+      <p>{t("Cuéntame qué necesitas construir, integrar o corregir. El primer contacto es por LinkedIn.", "Tell me what you need built, integrated or fixed. The first contact is through LinkedIn.")}</p>
+      <div class="actions">
+        <a class="btn light" href={links[0]}><Icon name="linkedin" />LinkedIn</a>
+        <a class="plain" href={links[1]}><Icon name="github" />GitHub</a>
+        <a class="plain" href="#main">{t("Volver arriba", "Back to top")} ↑</a>
+      </div>
+      <small>© 2026 {name} · Cali, Colombia</small>
     </footer>
   </body>
 </html>

@@ -1,0 +1,13 @@
+Technology marks identify the tools used. All trademarks belong to their respective owners. No endorsement is implied.
+JavaScript uses the community mark from https://github.com/voodootikigod/logo.js
+
+node.svg — https://nodejs.org/static/logos/nodejsHex.svg
+python.svg — https://s3.dualstack.us-east-2.amazonaws.com/pythondotorg-assets/media/files/python-logo-only.svg
+spring.svg — https://spring.io/img/projects/spring-boot.svg
+js.png — https://raw.githubusercontent.com/voodootikigod/logo.js/master/js.png
+ts.svg — https://raw.githubusercontent.com/microsoft/TypeScript-Website/v2/packages/typescriptlang-org/static/branding/ts-logo-128.svg
+angular.png — https://angular.dev/assets/icons/favicon-48x48.png
+react.png — https://react.dev/apple-touch-icon.png
+java.png — https://www.oracle.com/a/tech/img/rc10-java-badge-3.png
+postgres.png — https://www.postgresql.org/media/img/about/press/elephant.png
+aws.png — https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_179x109.png

@@ -42,7 +42,7 @@ export function content(lang: number) {
     ),
   ];
   const skills = [
-    "Java · Spring Boot · Node.js · TypeScript · React · Angular · PostgreSQL · MongoDB · AWS · GitLab CI/CD",
+    "Java · Spring Boot · Node.js · JavaScript · TypeScript · React · Angular · PostgreSQL · MongoDB · AWS · GitLab CI/CD",
     "SQL Server · Oracle · Postman · curl · AWS CloudWatch · Python · HelpPeople · Salesforce",
   ];
   const jobs = [
@@ -51,8 +51,8 @@ export function content(lang: number) {
       t("Desarrollador independiente", "Independent developer"),
       t("Mar 2026 — Actualidad", "Mar 2026 — Present"),
       t(
-        "Desarrollo y mantengo aplicaciones web para empresas. Creo portales para gestionar créditos, pagos y recaudos, integro sistemas mediante APIs y automatizo procesos internos. También amplío funcionalidades y resuelvo fallas en aplicaciones existentes.",
-        "I build and maintain web applications for businesses. I develop portals for managing loans, payments and collections, integrate systems through APIs and automate internal workflows. I also extend existing applications and troubleshoot production issues.",
+        "Creo portales para gestionar créditos, pagos y recaudos. Conecto aplicaciones mediante APIs y automatizo tareas internas. También añado funciones y corrijo fallas en sistemas en uso.",
+        "I build portals for managing loans, payments and collections. I connect applications through APIs and automate internal workflows. I also add features and fix bugs in existing systems.",
       ),
     ],
     [
@@ -60,8 +60,8 @@ export function content(lang: number) {
       t("Ingeniero full stack", "Full-stack engineer"),
       t("Abr 2025 — Abr 2026", "Apr 2025 — Apr 2026"),
       t(
-        "Integré facturas electrónicas en XML con registros de salud en JSON. Usé modelos de lenguaje para generar pruebas unitarias.",
-        "I integrated XML invoices with JSON healthcare records and used language models to generate unit tests.",
+        "En una plataforma de salud integré facturas electrónicas (XML) con registros RIPS (JSON) para la validación regulatoria. Automaticé la limpieza de datos con Python y usé modelos de lenguaje para generar pruebas unitarias.",
+        "On a healthcare platform I integrated electronic invoices (XML) with RIPS records (JSON) for regulatory validation. I automated data cleaning with Python and used language models to generate unit tests.",
       ),
       "Node.js · React · Python · MongoDB Atlas · AWS",
     ],
@@ -70,8 +70,8 @@ export function content(lang: number) {
       t("Ingeniero de soporte y desarrollo", "Software & support engineer"),
       t("May 2024 — Abr 2025", "May 2024 — Apr 2025"),
       t(
-        "Di soporte de tercer nivel a una plataforma logística nacional. Investigué fallas de nómina y reportes operativos y documenté las soluciones en una base de conocimiento interna.",
-        "I provided Tier 3 support for a nationwide logistics platform. I investigated payroll and reporting failures and documented solutions in an internal knowledge base.",
+        "Di soporte de tercer nivel a una plataforma logística nacional: investigué fallas de nómina y reportes operativos en SQL Server y Oracle. Documenté cada solución en una base de conocimiento interna.",
+        "I provided Tier 3 support for a nationwide logistics platform, investigating payroll and reporting failures in SQL Server and Oracle. I documented each fix in an internal knowledge base.",
       ),
       "SQL Server · Oracle · Java · GeneXus",
     ],
@@ -80,8 +80,8 @@ export function content(lang: number) {
       t("Ingeniero de desarrollo", "Software engineer"),
       t("Sep 2023 — May 2024", "Sep 2023 — May 2024"),
       t(
-        "Desarrollé microservicios y validé APIs REST durante la migración tecnológica de Banco Unión. Participé desde el análisis hasta el despliegue.",
-        "I developed microservices and tested REST APIs during Banco Unión’s technology migration, contributing from analysis through deployment.",
+        "Participé en la migración tecnológica de Banco Unión: desarrollé microservicios con Java y Spring Boot y validé las APIs REST con Postman. Trabajé con el equipo desde el análisis hasta el despliegue.",
+        "I took part in Banco Unión’s technology migration: I developed microservices with Java and Spring Boot and tested the REST APIs with Postman. I worked with the team from analysis through deployment.",
       ),
       "Java · Spring Boot · Postman · GitLab CI/CD",
     ],
@@ -122,6 +122,7 @@ export function content(lang: number) {
   ];
   const cases = [
     {
+      teaser: t("Relacionar facturas XML con registros JSON para generar el CUV.", "Connecting XML invoices to JSON records to generate the CUV."),
       job: 1,
       title: t(
         "De la factura al registro de salud",
@@ -146,6 +147,7 @@ export function content(lang: number) {
       ),
     },
     {
+      teaser: t("Separar lo que pude reproducir de lo que seguía siendo hipótesis antes de escalar.", "Separating what I could reproduce from what was still a hypothesis before escalating."),
       job: 2,
       title: t(
         "Investigar fallas de nómina y reportes",
@@ -170,6 +172,7 @@ export function content(lang: number) {
       ),
     },
     {
+      teaser: t("Servicios REST y suites de Postman para validar cada API durante la migración.", "REST services and Postman suites to validate each API during the migration."),
       job: 3,
       title: t(
         "Validar servicios en una migración bancaria",
@@ -194,6 +197,7 @@ export function content(lang: number) {
       ),
     },
     {
+      teaser: t("Documentar cada diagnóstico para no investigar dos veces la misma falla.", "Documenting each diagnosis so the same failure is not investigated twice."),
       job: 2,
       title: t("Reutilizar soluciones de soporte", "Reusing support solutions"),
       flow: [
